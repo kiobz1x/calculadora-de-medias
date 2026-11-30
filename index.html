@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculadora de média ponderada</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="core.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header><p class="eyebrow">SEUS ESTUDOS, EM NÚMEROS</p><h1>Calculadora de média</h1><p>Descubra sua média ponderada e confira se atingiu a meta.</p></header>
+    <form id="calculator" novalidate>
+      <section aria-labelledby="grades-title">
+        <h2 id="grades-title">Notas e pesos</h2>
+        <p id="rules">Notas de 0 a 10. Pesos maiores que zero. Use vírgula ou ponto nos decimais.</p>
+        <div id="rows"></div>
+        <button type="button" id="add" class="secondary">+ Adicionar nota</button>
+      </section>
+      <div class="target"><label for="minimum">Média mínima para aprovação</label><input id="minimum" name="minimum" type="text" inputmode="decimal" value="7" aria-describedby="minimum-help" required><small id="minimum-help">De 0 a 10, na mesma escala das notas.</small></div>
+      <button type="submit" class="primary">Calcular média</button>
+      <p id="error" class="error" role="alert" tabindex="-1" hidden></p>
+    </form>
+    <section id="result" class="result" aria-labelledby="result-title" aria-live="polite" aria-atomic="true">
+      <h2 id="result-title">Seu resultado</h2>
+      <p id="pending">Preencha as notas e clique em calcular.</p>
+      <div id="result-detail" hidden><p id="average" class="average"></p><p id="status"></p><p id="precision" class="muted"></p></div>
+    </section>
+    <form id="simulator" class="simulator" aria-labelledby="simulator-title" novalidate>
+      <h2 id="simulator-title">Quanto preciso tirar na próxima avaliação?</h2>
+      <p>Use as notas e a média mínima preenchidas acima. A próxima avaliação é uma simulação: ela não será adicionada às suas notas.</p>
+      <div class="target"><label for="next-weight">Peso da próxima avaliação</label><input id="next-weight" name="next-weight" type="text" inputmode="decimal" value="1" aria-describedby="next-weight-help" required><small id="next-weight-help">Maior que zero. A nota da próxima avaliação deve ficar entre 0 e 10.</small></div>
+      <button type="submit" class="primary">Simular nota necessária</button>
+      <p id="simulation-error" class="error" role="alert" tabindex="-1" hidden></p>
+      <section id="simulation-result" class="simulation-result" aria-label="Resultado da simulação" aria-live="polite" aria-atomic="true">
+        <p id="simulation-pending">Informe o peso da próxima avaliação e clique em simular.</p>
+        <div id="simulation-detail" hidden>
+          <p id="simulation-message"></p>
+          <p id="required-grade" class="average" hidden></p>
+          <p id="simulation-context" class="muted"></p>
+          <p id="simulation-precision" class="muted"></p>
+        </div>
+      </section>
+    </form>
+    <footer>Média = soma de (nota × peso) ÷ soma dos pesos.<br>Se todos os pesos forem 1, você terá a média aritmética.</footer>
+    <noscript><p class="error">Ative o JavaScript do navegador para usar a calculadora.</p></noscript>
+  </main>
+  <template id="row-template"><fieldset class="grade-row"><legend></legend><div class="row-fields"><div><label class="grade-label">Nota</label><input class="grade" type="text" inputmode="decimal" required aria-describedby="rules" placeholder="Ex.: 7,5"></div><div><label class="weight-label">Peso</label><input class="weight" type="text" inputmode="decimal" required aria-describedby="rules" value="1"></div><button class="remove secondary" type="button">Remover</button></div></fieldset></template>
+</body>
+</html>
